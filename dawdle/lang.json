@@ -1,0 +1,11 @@
+{
+  "order": 4,
+  "name": "Dawdle",
+  "does": "dates and cron",
+  "line": "Say when in plain words. Get the dates, a cron line or a calendar file.",
+  "color": "#f6b91c",
+  "ink": "#1c1710",
+  "shout": "Come back later.",
+  "in": "gym is every monday and friday at 7am\nmum is every other sunday at 6pm\ngym as cron",
+  "out": "0 7 * * 1,5"
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oddsock</title>
+<meta name="claude:search" content="Oddsock is a small programming language that cleans messy text. Paste a pile, type steps like wash, fold and iron dates, and get tidy lines back. Launderette look with a washing machine tumbling the real words.">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root{color-scheme:light;--navy:#16235c;--sky:#2fb4ea;--org:#ff6a13;--pink:#ff5fa2;--dim:#7f8cc0;--caret:#16235c}
+body{font-family:'DM Mono',monospace;color:var(--navy);background:var(--sky) repeating-linear-gradient(0deg,#ffffff55 0 2px,#0000 2px 74px),repeating-linear-gradient(90deg,#ffffff55 0 2px,#0000 2px 74px);background-color:var(--sky);background-image:repeating-linear-gradient(0deg,#ffffff4d 0 2px,#0000 2px 74px),repeating-linear-gradient(90deg,#ffffff4d 0 2px,#0000 2px 74px)}
+main{display:grid;grid-template-columns:minmax(0,450px) minmax(0,1fr);gap:20px 34px;max-width:1360px;margin:auto;padding:20px max(3vw,16px) 0}
+.left{display:flex;flex-direction:column;justify-content:flex-end}
+h1{font:400 clamp(62px,7vw,102px)/.9 'Bagel Fat One',cursive;color:#fff;margin:0;-webkit-text-stroke:10px var(--org);paint-order:stroke fill;letter-spacing:.01em;padding:4px 0 0 8px}
+.left p{font-size:19px;line-height:1.3;font-weight:500;margin:10px 0 16px 8px;max-width:22em}
+.mach{background:linear-gradient(100deg,#fff 60%,#dfe9f4);border-radius:26px 26px 0 0;box-shadow:inset 0 0 0 3px var(--navy);padding:0 22px 26px;position:relative;margin-bottom:-26px}
+.panel{display:flex;align-items:center;gap:14px;height:74px;border-bottom:3px solid var(--navy);margin:0 -22px 20px;padding:0 24px}
+.drawer{flex:1;height:38px;border:3px solid var(--navy);border-radius:7px;display:grid;place-items:center;font-size:14px;background:#eaf2fa}
+.knob{width:46px;height:46px;border-radius:50%;background:var(--org);border:3px solid var(--navy);position:relative;transition:transform .9s cubic-bezier(.3,1.5,.5,1)}.knob::after{content:"";position:absolute;left:18px;top:3px;width:4px;height:15px;background:#fff;border-radius:3px}
+.lamp{width:15px;height:15px;border-radius:50%;border:3px solid var(--navy);background:#fff}.spin .lamp{background:var(--org)}
+.door{position:relative;aspect-ratio:1;max-width:378px;margin:auto;border-radius:50%;background:conic-gradient(from 210deg,#f8fbff,#9fb2cc,#f8fbff,#b9c8dc,#f8fbff);box-shadow:0 0 0 3px var(--navy);padding:24px}
+.door canvas{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 3px var(--navy)}
+.door::after{content:"";position:absolute;right:-13px;top:43%;width:20px;height:58px;background:#fff;border:3px solid var(--navy);border-radius:8px}
+.spin .mach{animation:shake .12s infinite}@keyframes shake{25%{transform:translate(2px,1px) rotate(.25deg)}75%{transform:translate(-2px,-1px) rotate(-.25deg)}}
+.right{display:grid;gap:18px;align-content:end}
+.term{background:#fff;border-radius:18px;box-shadow:0 0 0 3px var(--navy),10px 10px 0 var(--navy);padding:18px 22px;height:clamp(330px,43vh,440px);font-size:16px}
+.term .in{margin-top:10px;font-weight:500}.term .in::before,.line>b{content:"~ ";color:var(--org);white-space:pre;font-weight:500}
+.term .in{padding-left:2ch}.term .in::before{margin-left:-2ch}
+.term .out{padding-left:2ch;color:#4a5aa6}.term .err{padding-left:2ch;color:#d2125f}
+i.k{color:#0a72c4}i.s{color:#d2125f}i.n{color:#c94a00}i.c{color:var(--dim)}
+.line{border-top:3px dashed #c5cdeb;margin-top:10px;padding-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.pile button{background:#fff;color:var(--navy);border:3px solid var(--navy);border-radius:99px;padding:7px 15px;min-height:44px;font-size:16px;font-weight:500}
+.chips button:hover,.chips button:focus-visible,.pile button:hover{background:var(--pink);outline:0}
+.chips .stopb{background:var(--org)}
+.piles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
+.pile{position:relative;display:flex;flex-direction:column}
+.pile h2{font:400 27px/1.1 'Bagel Fat One',cursive;margin:0 0 7px;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.pile textarea,.pile pre{height:226px;overflow:auto;width:100%;margin:0;border:0;font:400 15px/1.5 'DM Mono',monospace;color:var(--navy);padding:14px 16px;resize:none;white-space:pre;overflow-wrap:normal}
+.dirty textarea{background:#d9a066;border-radius:4px 4px 0 0;clip-path:polygon(0 5px,5% 0,11% 6px,18% 1px,26% 7px,35% 0,44% 6px,52% 1px,61% 7px,70% 0,79% 6px,88% 1px,95% 6px,100% 0,100% 100%,0 100%);padding-top:20px}
+.dirty textarea:focus-visible{outline:4px solid var(--navy);outline-offset:-4px}
+.clean pre{background:#fff;padding-top:26px;box-shadow:0 14px 0 -6px #1e97cd}
+.clean::before{content:"";position:absolute;left:-14px;right:-100vw;top:51px;height:3px;background:var(--navy);z-index:1}.clean{overflow:visible}
+.peg{position:absolute;top:43px;width:11px;height:32px;background:var(--org);border:2.5px solid var(--navy);border-radius:4px;z-index:2}
+.floor{height:120px;background:repeating-conic-gradient(var(--navy) 0 25%,#fff 0 50%) 0 0/60px 60px;border-top:8px solid var(--navy);position:relative;z-index:2}
+.more{background:var(--navy);color:#fff;padding:36px max(3vw,16px) 48px;position:relative;z-index:2}.more h2{font:400 40px/1 'Bagel Fat One',cursive;margin:0 0 18px;color:#fff}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px 32px;max-width:1360px}.words b{display:block;font-weight:500;color:#ffb27f}
+.wrap{overflow:clip}.two{white-space:nowrap}.real{background:var(--org);color:var(--navy);padding:36px max(3vw,16px) 48px;font-weight:500;position:relative;z-index:2}.real h2{font:400 40px/1 'Bagel Fat One',cursive;margin:0 0 18px;color:#fff}.real pre{background:#fff;border:3px solid var(--navy);border-radius:12px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.mach{display:grid;margin-bottom:0;border-radius:26px;padding-bottom:20px}.door{max-width:230px;width:100%}.piles{grid-template-columns:minmax(0,1fr)}main{padding-bottom:30px}.left p{margin-bottom:12px}h1{font-size:72px}}
+</style></head><body><div class="wrap">
+<main>
+<section class="left"><h1>Oddsock</h1><p>A language that does laundry. Messy text in, clean text out.</p>
+<div class="mach" id="mach"><div class="panel"><div class="drawer" id="lcd">ready</div><div class="lamp"></div><div class="knob" id="knob"></div></div><div class="door"><canvas id="drum" aria-hidden="true"></canvas></div></div></section>
+<section class="right">
+<div class="term" aria-label="Terminal"><div class="log" id="log" aria-live="polite"></div><div class="line"><b>~ </b><div class="box"><textarea id="in" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Type Oddsock here" placeholder="fold duplicates"></textarea></div></div></div>
+<div class="chips" id="chips"><button id="share" hidden>Copy a link to this</button><button class="stopb" id="stop">Stop</button></div>
+<div class="piles"><div class="pile dirty"><h2><span>Dirty pile</span><button id="open">Open</button></h2><textarea id="pile" spellcheck="false" aria-label="Paste messy text here"></textarea></div>
+<div class="pile clean"><h2><span id="cn">Clean</span><span class="two"><button id="copy">Copy</button> <button id="save">Save</button></span></h2><span class="peg" style="left:12%"></span><span class="peg" style="right:12%"></span><pre id="out" tabindex="0"></pre></div></div>
+</section></main></div>
+<div class="floor"></div>
+<section class="more"><h2>What the dial says</h2><div class="words" id="words"></div></section>
+<section class="real"><h2>Do real laundry</h2><div><div><p>Wash a file, or a hundred files, with one recipe.</p><pre>node cli.js oddsock tidy.sock messy.txt &gt; clean.txt</pre></div><div><p>No recipe file? Say it in one line.</p><pre>cat log.txt | node cli.js oddsock -e "pick links; fold"</pre></div><div><p>Turn a column of emails into a SQL list.</p><pre>pick emails
+fold duplicates
+hang as quotes</pre></div></div></section>
+<script src="../shelf.js"></script><script src="../kit/kit.js"></script><script src="oddsock.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const HELP = [['wash', 'stray spaces, curly quotes, empty lines'], ['pick emails', 'or links, phones, numbers, hashtags, handles'], ['fold duplicates', 'keeps the first of each'], ['iron dates', 'every style becomes 2026-12-25'], ['iron dates the long way', 'or 25 Dec 2026'], ['shrink, stretch, starch', 'lowercase, CAPITALS, Title Case'], ['bleach emoji', 'or punctuation, numbers, tags, accents'], ['toss lines with "test"', 'or keep lines with'], ['swap "x" for "y"', 'every one of them'], ['split on ","', 'one line becomes many'], ['take columns 3, 1', 'from commas or tabs, in any order'], ['trim to 40 letters', 'cuts the long ones'], ['swap pattern "\\d+" for "#"', 'by shape, for regex people'], ['toss lines matching "^#"', 'same, for whole lines'], ['sort by number backwards', 'or just sort'], ['weigh', 'counts how often each line turns up'], ['hem with "<li>" and "</li>"', 'puts edges on every line'], ['hang as json', 'or csv, bullets, one line, or quotes for SQL'], ['spin until dry: swap "aa" for "a"', 'repeats until nothing changes'], ['unwash', 'takes back the last step'], ['recipe', 'prints your steps, to save as a file'], ['spin forever', 'a bad idea. You can stop it']];
+$('words').innerHTML = HELP.map(h => `<div><b>${Kit.esc(h[0])}</b>${Kit.esc(h[1])}</div>`).join('');
+const S = {
+ 'Guest list': ['wash\nstarch\nfold duplicates\nsort', `  meera iyer \nOMAR HADDAD\n\nTara  Bose\nmeera Iyer\n   kabir shetty\nomar haddad\nYuki TANAKA \n\ntara bose\nIngrid   berg\nKABIR SHETTY`],
+ 'Emails from a thread': ['pick emails\nshrink\nfold duplicates\nhang as quotes', `From: Meera Iyer <MEERA@example.com>\nTo: omar@example.com, tara.bose@example.org\nCc: "Kabir" <kabir@example.net>\n\nHi all, add yuki@example.com please.\n> On Tue, omar@example.com wrote:\n>> ask meera@example.com, she knows\nSent from my toaster`],
+ 'Dates, seven ways': ['wash\niron dates\nsort', `paid rent   3/4/2026\n12th March 2026 dentist\nDec 25, 2026  nothing planned\n2026/7/9 train to Mysuru\n 1.1.27 gym, honestly\n5 Aug 2026  exam\n14-02-2026 also nothing planned`],
+ 'Spin forever': ['spin forever', null]
+};
+const eng = Kit.engine(ODDSOCK); let prog = [], out = '';
+// drum
+const cv = $('drum'), cx = cv.getContext('2d'), COL = ['#16235c', '#ff6a13', '#ff5fa2', '#fff', '#ffd52e']; let W = [], sp = .012, ang = 0, boost = 0;
+function load(t) { const w = (t.match(/\S+/g) || ['empty']).slice(0, 400), n = Math.min(26, Math.max(w.length, 8)); W = Array.from({ length: n }, (_, i) => { const o = W[i] || { x: Math.random() - .5, y: Math.random() * .6 - .2, vx: 0, vy: 0, a: Math.random() * 6, s: 15 + Math.random() * 13 }; o.t = w[Math.floor(i * w.length / n) % w.length].slice(0, 15); o.c = COL[i % 5]; return o; }); }
+function draw() {
+  const r = devicePixelRatio || 1, z = cv.clientWidth; if (cv.width !== (z * r | 0)) cv.width = cv.height = z * r; cx.setTransform(r, 0, 0, r, 0, 0);
+  cx.fillStyle = '#0b8fc9'; cx.fillRect(0, 0, z, z); const R = z / 2; cx.save(); cx.translate(R, R); cx.save(); cx.rotate(ang); cx.fillStyle = '#0a7fb5'; for (let i = 0; i < 3; i++) { cx.rotate(Math.PI * 2 / 3); cx.beginPath(); cx.moveTo(-26, -R); cx.quadraticCurveTo(0, -R * .5, 26, -R); cx.fill(); } cx.fillStyle = '#07709f'; for (let k = 0; k < 24; k++) { cx.rotate(Math.PI / 12); cx.beginPath(); cx.arc(0, -R * .86, 3.5, 0, 7); cx.fill(); } cx.restore();
+  cx.textAlign = 'center'; cx.textBaseline = 'middle'; for (const o of W) { cx.save(); cx.translate(o.x * R, o.y * R); cx.rotate(o.a); cx.font = `500 ${o.s * z / 280}px "DM Mono",monospace`; cx.fillStyle = o.c; cx.fillText(o.t, 0, 0); cx.restore(); }
+  const wl = R * .42 + Math.sin(ang * 4) * 5; cx.fillStyle = '#ffffff3d'; cx.beginPath(); cx.moveTo(-R, wl); cx.quadraticCurveTo(-R / 2, wl - 16, 0, wl); cx.quadraticCurveTo(R / 2, wl + 16, R, wl); cx.lineTo(R, R); cx.lineTo(-R, R); cx.fill();
+  cx.fillStyle = '#ffffffd9'; for (let i = 0; i < 9; i++) { const u = i * 2.4 + ang * .7; cx.beginPath(); cx.arc(Math.sin(u) * R * .72, wl - 4 + Math.cos(u * 1.7) * 9, 4 + i % 4 * 3, 0, 7); cx.fill(); }
+  cx.restore(); cx.strokeStyle = '#ffffffb0'; cx.lineWidth = z * .035; cx.lineCap = 'round'; cx.beginPath(); cx.arc(R, R, R * .84, Math.PI * 1.08, Math.PI * 1.36); cx.stroke();
+}
+function move() { sp += ((boost ? .2 : .028) - sp) * .05; ang += sp; for (const o of W) { const d = Math.hypot(o.x, o.y) || .01, g = d * sp * 1.25; o.vy += .0016; if (d > .5) { o.vx += (-o.y / d * g - o.vx) * .16; o.vy += (o.x / d * g - o.vy) * .16; } o.x += o.vx; o.y += o.vy; o.a += sp * .5; const e = Math.hypot(o.x, o.y); if (e > .74) { o.x *= .74 / e; o.y *= .74 / e; } } }
+let seen = true; new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(cv);
+const loop = () => { if (seen && !document.hidden) { move(); draw(); } requestAnimationFrame(loop); };
+let bt; const whirl = ms => { boost = 1; document.body.classList.add('spin'); $('knob').style.transform = `rotate(${prog.length * 47}deg)`; clearTimeout(bt); bt = setTimeout(() => { boost = 0; document.body.classList.remove('spin'); $('lcd').textContent = 'done'; }, ms); };
+
+const render = r => { out = r.out; $('out').textContent = out.length > 2e4 ? out.slice(0, 2e4) + '\n…' : out; $('cn').textContent = `Clean, ${r.n} ${r.n === 1 ? 'line' : 'lines'}`; load(out || 'nothing left'); };
+const go = async list => { const slow = setTimeout(() => { $('lcd').textContent = 'spinning'; whirl(2200); }, 200); const r = await eng.run({ src: list.join('\n'), pile: $('pile').value }); clearTimeout(slow); return r; };
+const T = Kit.term({ log: $('log'), input: $('in'), stop: eng.stop,
+  hi: Kit.colour('wash|pick|fold|duplicates|iron|dates|american|shrink|stretch|starch|bleach|keep|toss|lines|with|swap pattern|swap|matching|the long way|trim to|letters|for|split on|take columns?|sort|by length|by number|backwards|weigh|number|hem|and|hang as|spin until dry|spin forever|unwash|recipe|help|shuffle|turn inside out'),
+  async run(t) {
+    const c = t.trim().toLowerCase();
+    if (c === 'help') return void T.print(HELP.map(h => h[0] + '\n  ' + h[1]).join('\n')); if (c === 'clear') return T.clear();
+    if (c === 'recipe') return void T.print(prog.join('\n') || 'No steps yet. Everything is still dirty.');
+    if (c === 'unwash') { if (!prog.length) return void T.print('Nothing to take back.'); const x = prog.pop(); render(await go(prog)); return void T.print(`"${x}" never happened.`); }
+    if (c === 'start over') { prog = []; render(await go(prog)); return void T.print('Everything is back on the floor.'); }
+    const add = t.split('\n').map(x => x.trim()).filter(Boolean), r = await go([...prog, ...add]);
+    if (r.stopped) { $('lcd').textContent = 'stopped'; return void T.print('I pulled the plug. Nothing flooded, and your pile is safe.', 'err'); }
+    if (r.err) { $('lcd').textContent = 'jammed'; return void T.print(r.err, 'err'); }
+    prog.push(...add); keep(); $('lcd').textContent = add.at(-1).slice(0, 16); whirl(900); render(r);
+    T.print(r.steps.slice(-add.length).map(s => `${add.length > 1 ? s.l + ': ' : ''}${s.say ? s.say + ' ' : ''}${s.note}`).join('\n') + (add.length > 2 ? '\nOne sock is missing. It was not in your pile, it is mine.' : ''));
+  } });
+const keep = () => Kit.keep('oddsock', $('pile').value.length < 2e5 ? { p: prog.join('\n'), d: $('pile').value } : null);
+const fill = t => { $('pile').value = t; $('pile').oninput(); };
+let pt; $('pile').oninput = () => { clearTimeout(pt); pt = setTimeout(async () => { const r = await go(prog); if (r.out !== undefined) { render(r); keep(); } }, 250); };
+$('open').onclick = () => Kit.open('', fill); Kit.drop($('pile'), fill); $('save').onclick = e => Kit.save('clean.txt', out + '\n', e.target);
+$('share').hidden = Kit.inside; $('share').onclick = e => Kit.copy(Kit.link({ p: prog.join('\n'), d: $('pile').value }), e.target);
+$('copy').onclick = e => Kit.copy(out, e.target); $('stop').onclick = eng.stop;
+$('chips').insertAdjacentHTML('afterbegin', Object.keys(S).map(k => `<button>${k}</button>`).join(''));
+const pick = (k, now) => { const [s, p] = S[k]; if (p !== null) { $('pile').value = p; prog = []; T.clear(); } if (!s) return void go([]).then(r => render(r)); now ? T.go(s) : T.type(s); };
+$('chips').onclick = e => { if (S[e.target.textContent]) pick(e.target.textContent); };
+const sent = Kit.fromLink(), mine = Kit.keep('oddsock');
+if (mine && mine.p && (mine.p !== S['Guest list'][0] || mine.d !== S['Guest list'][1])) { S['Where I left off'] = [mine.p, mine.d]; $('chips').insertAdjacentHTML('afterbegin', '<button>Where I left off</button>'); }
+if (sent && typeof sent.d === 'string') S[' '] = [String(sent.p), sent.d];
+load(S['Guest list'][1]); pick(S[' '] ? ' ' : 'Guest list', true); Kit.calm ? setInterval(draw, 800) : loop(); window.T = T;
+}
+</script></body></html>

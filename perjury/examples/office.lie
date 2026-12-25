@@ -1,0 +1,10 @@
+alibi monday
+a worker is
+  id      counts from 1
+  name    a full name, never the same twice
+  job     a job
+  boss    an earlier worker's id
+  desk    looks like "?#", never the same twice
+  hello   "Hi, I am {name}, desk {desk}."
+
+swear 25 workers

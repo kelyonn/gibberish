@@ -1,0 +1,20 @@
+alibi 42
+a student is
+  id     counts from 1
+  name   a full name
+  email  their name at "pes.example"
+  cgpa   about 7.50 give or take 1.10 never over 10
+
+an order is
+  id       counts from 1001
+  buyer    some student's id
+  item     one of "samosa", "filter coffee", "maggi", "regret"
+  qty      1 to 4
+  price    15 to 90
+  total    works out as qty * price
+  ordered  sometime in 2026
+  state    "paid" usually, "refunded" rarely
+  reason   if state is "refunded" then an excuse otherwise nothing
+
+swear 120 students
+swear 500 orders

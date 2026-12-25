@@ -1,0 +1,10 @@
+alibi angry
+a review is
+  id      counts from 1
+  who     a full name
+  stars   1 to 5
+  bought  sometime in 2026
+  posted  up to 14 days after bought
+  says    if stars over 2 then a review otherwise "Never again."
+
+swear 50 reviews as json

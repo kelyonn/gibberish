@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__Name__</title>
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root{--ink:#150a33;--dim:#a99ccf;--caret:#fff}
+body{background:#8a5cf6;color:var(--ink);font-family:Figtree,system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:28px max(3vw,16px) 60px}
+h1{font:400 clamp(56px,10vw,120px)/1 'Dela Gothic One',sans-serif;margin:0}p{font-size:21px;font-weight:700;margin:8px 0 22px}
+.term{background:var(--ink);color:#fff;font:500 17px/1.5 'DM Mono',monospace;padding:18px 22px;height:380px}
+.term .in{margin-top:10px}.term .out{color:#cbbdf5}.term .err{color:#ffd23f}.term i.k{color:#ffb3f0}.term i.s{color:#ffe88a}.term i.n{color:#9fe3ff}
+.line{border-top:2px solid #3b2a6b;margin-top:10px;padding-top:12px}
+button{background:#fff;border:0;padding:10px 16px;min-height:44px;font-weight:700;margin:14px 8px 0 0}
+</style></head><body>
+<main><h1>__Name__</h1><p>Say what it is for in one sentence.</p>
+<div class="term"><div class="log" id="log" aria-live="polite"></div><div class="line"><b>&gt; </b><div class="box"><textarea id="in" rows="1" spellcheck="false" autocapitalize="off" aria-label="Type __Name__ here" placeholder="shout hello"></textarea></div></div></div>
+<button id="try">Try a sample</button><button class="stopb" id="stop">Stop</button></main>
+<script src="../shelf.js"></script><script src="../kit/kit.js"></script><script src="__id__.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), eng = Kit.engine(__ID__);
+const T = Kit.term({ log: $('log'), input: $('in'), hi: Kit.colour('shout|whisper|forever'), stop: eng.stop,
+  async run(src) { const r = await eng.run({ src }); r.stopped ? T.print('Stopped. That would never have ended.', 'err') : r.err ? T.print(r.err, 'err') : T.print(r.say); } });
+$('try').onclick = () => T.type('shout hello street\nwhisper I JUST MOVED IN'); $('stop').onclick = eng.stop; T.go('shout hello street');
+}
+</script></body></html>

@@ -1,0 +1,23 @@
+@import url(fonts.css);
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font-size:16px;line-height:1.5;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.term{display:flex;flex-direction:column}
+.term .log{flex:1;overflow-y:auto;overscroll-behavior:contain;min-height:0}
+.term i{font-style:normal}
+.line{display:grid;grid-template-columns:auto minmax(0,1fr)}
+.line .box{display:grid;position:relative}
+.line .box>*{grid-area:1/1;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.line textarea{font-size:inherit;border:0;padding:0;margin:0;background:none;color:transparent;caret-color:var(--caret,currentColor);resize:none;outline:0;overflow:hidden;width:100%}
+.line textarea::placeholder{color:var(--dim);opacity:1}
+.ghost{pointer-events:none}
+.stopb{display:none}.busy .stopb{display:inline-block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.real>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px 30px}.real p{margin:0 0 8px}.real pre{padding:12px 14px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:15px;line-height:1.45}
+.over{outline:4px dashed currentColor;outline-offset:-4px}
+[hidden]{display:none!important}
+.strip{display:flex;overflow-x:auto;scrollbar-width:none;background:#1c1710;font:700 15px/1 Figtree,system-ui,sans-serif}
+.strip a{color:#fff;text-decoration:none;padding:0 16px;height:44px;display:flex;align-items:center;flex:none}.strip a:hover{text-decoration:underline}.strip a:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+.strip .home{font:400 17px/1 'Dela Gothic One',Figtree,sans-serif;color:#bdeed9}

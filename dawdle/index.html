@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dawdle</title>
+<meta name="claude:search" content="Dawdle is a small programming language for dates and schedules. Say when something happens in plain words and get the next dates, a cron line or a calendar file. Mustard wall with a big tear-off calendar and a slow snail.">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root{color-scheme:light;--wall:#f6b91c;--ink:#1c1710;--green:#0d4036;--red:#d8232a;--dim:#6fa396;--caret:#fff}
+body{background:var(--wall);color:var(--ink);font-family:'Martian Mono',monospace;font-size:15px}
+main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:26px 52px;max-width:1360px;margin:auto;padding:22px max(3vw,16px) 0;align-items:start}
+.hang{position:relative;padding-top:26px}
+.hang::before{content:"";position:absolute;left:50%;top:-22px;width:13px;height:30px;margin-left:-6px;background:var(--ink);border-radius:0 0 7px 7px}
+.pad{position:relative;perspective:900px;filter:drop-shadow(12px 14px 0 #c98f00)}
+.bind{height:34px;background:var(--red);border-radius:7px 7px 0 0;position:relative}.bind::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:repeating-linear-gradient(90deg,#fff 0 9px,#0000 9px 13px)}
+.page{background:#fff;padding:20px 22px 20px;text-align:center;height:min(430px,54vh);min-height:350px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);transform-origin:50% 0}
+.page.sun{color:var(--red)}.page .m{font:400 27px/1 'Abril Fatface',serif;display:flex;justify-content:space-between}
+.page .d{font:400 clamp(190px,32vh,252px)/.78 'Abril Fatface',serif;margin:0;letter-spacing:-.04em}
+.page .w{font:400 38px/1 'Abril Fatface',serif}.page .e{font-size:14px;line-height:1.35;border-top:2px solid;padding-top:10px;min-height:32px}
+.fly{position:absolute;inset:34px 0 auto;z-index:3;animation:rip .75s cubic-bezier(.5,0,.8,.5) forwards;pointer-events:none}@keyframes rip{20%{transform:rotate(-4deg)}to{transform:translate(-46px,560px) rotate(-38deg);opacity:0}}
+.next{display:flex;gap:10px;margin:28px 0 0;padding:0;list-style:none}.next li{flex:1;background:#fff;text-align:center;padding:8px 2px 9px;font-size:13px;line-height:1.25}.next li b{display:block;font:400 33px/1.05 'Abril Fatface',serif}.next li:nth-child(odd){transform:rotate(-2.5deg)}.next li:nth-child(even){transform:rotate(2deg) translateY(5px)}.next .sun{color:var(--red)}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 26px;margin-bottom:16px}
+h1{font:400 clamp(72px,8vw,116px)/.88 'Abril Fatface',serif;margin:0;letter-spacing:-.02em}.head p{margin:0 0 6px;font-weight:700;font-size:16px;line-height:1.45;max-width:22em;flex:1 1 240px}
+.term{background:var(--green);color:#fff;border:14px solid #7a4a1d;box-shadow:0 0 0 3px var(--ink);padding:16px 22px 18px;height:clamp(360px,50vh,480px);line-height:1.55}
+.term .in{margin-top:11px;padding-left:2ch}.term .in::before,.line>b{content:"z ";color:var(--wall);white-space:pre;font-weight:400}.term .in::before{margin-left:-2ch}
+.term .out{color:#a9dccf;padding-left:2ch}.term .err{color:#ffb7a8;padding-left:2ch}
+i.k{color:#ffd257}i.n{color:#ffb7a8}i.s{color:#fff}i.c{color:var(--dim)}
+.line{border-top:2px dashed #2f7263;margin-top:11px;padding-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips button{background:#fff;border:3px solid var(--ink);padding:8px 14px;min-height:44px;color:var(--ink);font-size:14px;font-weight:700}
+.chips button:hover,.chips button:focus-visible{background:var(--ink);color:#fff;outline:0}.chips .stopb{background:var(--red);color:#fff}#copy,#save{background:var(--green);color:#fff}
+.year{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 14px;max-width:1360px;margin:34px auto 0;padding:0 max(3vw,16px)}
+.year h2{grid-column:1/-1;font:400 34px/1 'Abril Fatface',serif;margin:0}.year .mo{font-weight:700;font-size:14px}.year .g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:7px}.year .g i{aspect-ratio:1;background:#dfa000;border-radius:50%}.year .g i.on{background:var(--ink)}.year .g i.two{background:var(--red)}.year .g i.x{visibility:hidden}
+.road{position:relative;height:124px;margin-top:8px;border-bottom:9px solid var(--ink);overflow:hidden}
+.snail{position:absolute;bottom:-3px;left:0;width:150px;animation:go 420s linear infinite}@keyframes go{from{transform:translateX(24vw)}to{transform:translateX(100vw)}}
+.snail .b{animation:sq 2.6s ease-in-out infinite;transform-origin:30px 90px}@keyframes sq{50%{transform:scaleX(1.05)}}
+.real{background:var(--red);color:#fff;padding:36px max(3vw,16px) 48px;font-size:14px}.real h2,.real>div{max-width:1300px;margin-left:auto;margin-right:auto}.real h2{font:400 44px/1 'Abril Fatface',serif;margin-top:0;margin-bottom:20px}.real pre{background:#fff;color:var(--ink);font-size:14px}
+.more{background:var(--green);color:#fff;padding:36px max(3vw,16px) 48px}.more h2{font:400 44px/1 'Abril Fatface',serif;margin:0 auto 20px;max-width:1300px}.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px 32px;max-width:1300px;margin:auto;font-size:14px}.words b{display:block;color:#ffd257;font-weight:400}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.hang{order:2;max-width:400px;width:100%;margin:auto}.year{grid-template-columns:repeat(4,minmax(0,1fr))}.term{border-width:9px;padding:12px 14px}.page{height:370px}.page .d{font-size:200px}}
+@media(max-width:480px){.year{grid-template-columns:repeat(3,minmax(0,1fr))}.next li:nth-child(5){display:none}}
+</style></head><body>
+<main>
+<section class="hang"><div class="pad" id="pad"><div class="bind"></div><div class="page" id="page"></div></div><ul class="next" id="next"></ul></section>
+<section><div class="head"><h1>Dawdle</h1><p>The language that would rather do it later, but knows exactly when later is.</p></div>
+<div class="term" aria-label="Terminal"><div class="log" id="log" aria-live="polite"></div><div class="line"><b>z </b><div class="box"><textarea id="in" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Type Dawdle here" placeholder="gym is every monday at 7am"></textarea></div></div></div>
+<div class="chips" id="chips"><button id="copy" hidden>Copy that</button><button id="save" hidden>Save that</button><button id="share" hidden>Copy a link to this</button><button class="stopb" id="stop">Wake up</button></div></section>
+</main>
+<section class="year" id="year"></section>
+<div class="road" aria-hidden="true"><svg class="snail" viewBox="0 0 150 100"><g class="b"><path d="M8 98C20 92 34 84 50 84h48c14 0 14-16 17-32 2-12 20-14 25-2 4 12-2 20-3 30-1 12-8 18-24 18z" fill="#fff" stroke="#1c1710" stroke-width="5" stroke-linejoin="round"/><path d="M124 44l-4-20M134 44l8-18" stroke="#1c1710" stroke-width="5" stroke-linecap="round"/><circle cx="119" cy="21" r="5" fill="#1c1710"/><circle cx="143" cy="23" r="5" fill="#1c1710"/><path d="M129 62q5 4 9-1" stroke="#1c1710" stroke-width="4" fill="none" stroke-linecap="round"/></g><circle cx="66" cy="50" r="39" fill="#d8232a" stroke="#1c1710" stroke-width="5"/><path d="M66 50c6-6 14 2 8 10-8 10-26 4-25-11 1-18 24-25 38-11 13 14 6 37-13 42" fill="none" stroke="#1c1710" stroke-width="5" stroke-linecap="round"/></svg></div>
+<section class="more"><h2>Things it will get to</h2><div class="words" id="words"></div></section>
+<section class="real"><h2>When you finally get up</h2><div><div><p>Write a crontab without looking anything up.</p><pre>node cli.js dawdle week.dawdle "everything as cron"</pre></div><div><p>Make a calendar file you can open on your phone.</p><pre>node cli.js dawdle week.dawdle --ics &gt; week.ics</pre></div><div><p>Servers live in UTC. You do not.</p><pre>standup is every weekday at 9:30
+standup as cron in utc</pre></div></div></section>
+<script src="../shelf.js"></script><script src="../kit/kit.js"></script><script src="dawdle.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), M = 'January February March April May June July August September October November December'.split(' '), D = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
+const HELP = [['gym is every monday and friday at 7am', 'or every day, weekday, weekend'], ['mum is every other sunday at 6pm', 'cron cannot say this one'], ['rent is on the 1st of every month', 'or on the last day'], ['payday is on the last friday of every month', 'any first, second, third or last'], ['bank holiday is on the 2nd and 4th saturday of every month', 'more than one is fine'], ['birthday is every 15 december', 'once a year, thankfully'], ['plants is every 3 days', 'days or weeks'], ['exam is 14 may 2027', 'one day, dreaded'], ['revise is 3 weeks before exam', 'days that move when exam moves'], ['report is 5 working days before exam', 'weekends do not count'], ['skip 26 jan, 15 aug', 'crossed off for everything'], ['show gym 10', 'the next ten'], ['show standup in New York', 'the same moment, elsewhere'], ['agenda 14', 'everything, for two weeks'], ['days until exam', 'bad news, counted'], ['gym as cron', 'or as cron in utc, for servers'], ['gym is every monday at 7am for 45 minutes', 'so the calendar knows the length'], ['everything as calendar', 'a file any calendar opens'], ['0 9 * * 1-5', 'type any cron line and it reads it to you'], ['add until or not on', 'gym is every monday until 1 june, not on 9 may'], ['dawdle', 'waits forever. You can wake it']];
+$('words').innerHTML = HELP.map(h => `<div><b>${Kit.esc(h[0])}</b>${Kit.esc(h[1])}</div>`).join('');
+const S = {
+ 'My week': 'gym is every monday, wednesday and friday at 7am\ncall mum is every other sunday at 6pm\nrent is on the 1st of every month\nskip 26 jan\ncall mum as cron\ncall mum as calendar\nshow gym',
+ 'Exam panic': 'exam is 14 may 2027 at 10am\nrevise is 3 weeks before exam\npanic is 2 days before exam\ndays until exam\ndays until panic',
+ 'What does this cron do': '0 9 * * 1-5\n*/15 * * * *\n30 2 29 2 *',
+ 'Wait forever': 'dawdle'
+};
+const eng = Kit.engine(DAWDLE); let prog = [], text = ''; const home = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+const today = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; };
+function paint(r) {
+  const T = today(), ds = r.dates && r.dates.length ? r.dates : [T], t = new Date(ds[0] + 'T00:00Z'), old = $('page');
+  if (!Kit.calm && old.textContent) { const f = old.cloneNode(true); f.removeAttribute('id'); f.classList.add('fly'); f.setAttribute('aria-hidden', 'true'); $('pad').append(f); setTimeout(() => f.remove(), 760); }
+  const n = Math.round((t - new Date(T + 'T00:00Z')) / 864e5); old.className = 'page' + (t.getUTCDay() ? '' : ' sun');
+  old.innerHTML = `<div class="m"><span>${M[t.getUTCMonth()]}</span><span>${t.getUTCFullYear()}</span></div><p class="d">${t.getUTCDate()}</p><div class="w">${D[t.getUTCDay()]}</div><div class="e">${r.label ? Kit.esc(r.label) + (r.at != null ? ` at ${r.at / 60 | 0}:${String(r.at % 60).padStart(2, '0')}` : '') + (n > 0 ? `, in ${n} ${n === 1 ? 'day' : 'days'}` : n < 0 ? ', already over' : ', today') : 'today'}</div>`;
+  $('next').innerHTML = ds.slice(1, 6).map(d => { const x = new Date(d + 'T00:00Z'); return `<li class="${x.getUTCDay() ? '' : 'sun'}">${D[x.getUTCDay()].slice(0, 3)}<b>${x.getUTCDate()}</b>${M[x.getUTCMonth()].slice(0, 3)}</li>`; }).join('');
+  const y = r.year || {}, a = new Date(T + 'T00:00Z'); let tot = Object.values(y).reduce((s, v) => s + v.length, 0), h = `<h2>The year ahead${tot ? `, ${tot} things you will put off` : ''}</h2>`;
+  for (let i = 0; i < 12; i++) { const f = new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth() + i, 1)), k = new Date(Date.UTC(f.getUTCFullYear(), f.getUTCMonth() + 1, 0)).getUTCDate(); h += `<div><span class="mo">${M[f.getUTCMonth()].slice(0, 3)}</span><div class="g">${'<i class="x"></i>'.repeat((f.getUTCDay() + 6) % 7)}${Array.from({ length: k }, (_, j) => { const v = y[new Date(+f + j * 864e5).toISOString().slice(0, 10)]; return `<i${v ? ` class="${v.length > 1 ? 'two' : 'on'}" title="${Kit.esc(v.join(', '))}"` : ''}></i>`; }).join('')}</div></div>`; }
+  $('year').innerHTML = h;
+}
+// "every other" needs a day to count from, so write it down once
+const pin = (l, p) => { const d = (p || {})[(l.match(/^(.+?) is /i) || ['', ''])[1].trim().toLowerCase()]; return d ? l.replace(/(,? (?:but )?not on .+)?$/i, ` from ${d}$1`) : l; };
+const T = Kit.term({ log: $('log'), input: $('in'), stop: eng.stop,
+  hi: Kit.colour('is|every|other|weekday|weekend|on the|of every month|last|first|second|third|at|until|from|before|after|not on|skip|show|days until|agenda|in utc|for|minutes?|hours?|every year on|i am in|as cron|as calendar|as|everything|forget|dawdle|working days?|weeks?|days?|help|and'),
+  async run(t) {
+    const c = t.trim().toLowerCase(); if (c === 'help') return void T.print(HELP.map(h => h[0] + '\n  ' + h[1]).join('\n')); if (c === 'clear') return T.clear();
+    if (c === 'start over') { prog = []; paint({}); return void T.print('A clean slate. Do not fill it.'); }
+    const add = t.split('\n').map(x => x.trim()).filter(Boolean); let r;
+    for (const l of add) { const one = await eng.run({ src: [...prog, l].join('\n'), last: 1, today: today(), home }); // line by line, so one refusal does not stop the rest
+      if (one.stopped) return void T.print('Zzz. You had to wake me. I would have been there all year.', 'err'); if (one.err) { T.print(add.length > 1 ? `${l}: ${one.err}` : one.err, 'err'); continue; }
+      T.print(one.say); r = one; if (one.text) { text = one.text; $('copy').hidden = $('save').hidden = false; if (/^BEGIN/.test(text)) T.print(text.replace(/\r/g, '').split('\n').filter(x => /^(SUMMARY|DTSTART|RRULE|EXDATE)/.test(x)).slice(0, 8).join('\n')); }
+      if (/ is /i.test(l) && !/^i am in /i.test(l) && !/^what/i.test(l) || /^(skip|forget|i am in) /i.test(l)) prog.push(pin(l, one.pins)); }
+    Kit.keep('dawdle', prog.join('\n')); if (r) paint(r);
+  } });
+$('stop').onclick = eng.stop; $('save').onclick = e => /^BEGIN/.test(text) ? Kit.save('dawdle.ics', text, e.target) : Kit.save('crontab.txt', text + '\n', e.target);
+$('share').hidden = Kit.inside; $('share').onclick = e => Kit.copy(Kit.link({ p: prog.join('\n') + '\nagenda' }), e.target); $('copy').onclick = e => Kit.copy(text, e.target);
+$('chips').insertAdjacentHTML('afterbegin', Object.keys(S).map(k => `<button>${k}</button>`).join(''));
+$('chips').onclick = e => { const s = S[e.target.textContent]; if (s) { prog = []; $('copy').hidden = $('save').hidden = true; T.clear(); T.type(s); } };
+const sent = Kit.fromLink(), mine = Kit.keep('dawdle');
+if (mine && !S['My week'].startsWith(mine)) { S['Where I left off'] = mine + '\nagenda'; $('chips').insertAdjacentHTML('afterbegin', '<button>Where I left off</button>'); }
+paint({}); T.go(sent && typeof sent.p === 'string' ? sent.p : S['My week']); window.T = T;
+}
+</script></body></html>

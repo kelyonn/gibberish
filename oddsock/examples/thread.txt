@@ -1,0 +1,8 @@
+From: Meera Iyer <MEERA@example.com>
+To: omar@example.com, tara.bose@example.org
+Cc: "Kabir" <kabir@example.net>
+
+Hi all, add yuki@example.com please.
+> On Tue, omar@example.com wrote:
+>> ask meera@example.com, she knows
+Sent from my toaster

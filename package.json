@@ -1,0 +1,11 @@
+{
+  "name": "gibberish",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A street of small, silly programming languages. Each one is very good at one thing.",
+  "bin": { "gibberish": "cli.js" },
+  "scripts": {
+    "test": "node --test",
+    "make": "node make.js"
+  }
+}

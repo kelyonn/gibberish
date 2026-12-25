@@ -1,0 +1,11 @@
+{
+  "order": 3,
+  "name": "Petty",
+  "does": "checking data",
+  "line": "Rules that read like sentences, and a rude sticky note for every mistake.",
+  "color": "#f58fa8",
+  "ink": "#2a1220",
+  "shout": "Row 4. Again.",
+  "in": "email looks like an email\nno two share an id\ntotal equals qty * price",
+  "out": "Row 2: \"omar.example.com\" is not an email. Bold of you."
+}

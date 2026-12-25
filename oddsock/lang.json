@@ -1,0 +1,11 @@
+{
+  "order": 2,
+  "name": "Oddsock",
+  "does": "clean text",
+  "line": "Paste a mess, say wash, and get tidy lines back. Every step shows what it changed.",
+  "color": "#2fb4ea",
+  "ink": "#16235c",
+  "shout": "One of these is not yours.",
+  "in": "pick emails\nshrink\nfold duplicates\nhang as quotes",
+  "out": "('meera@example.com', 'omar@example.com')"
+}

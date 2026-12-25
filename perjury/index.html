@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perjury</title>
+<meta name="claude:search" content="Perjury is a small programming language that writes fake test data. Type a description in the terminal and get linked tables as CSV, JSON or SQL to copy or save. Red page with a polygraph machine drawing as it lies.">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root{color-scheme:light;--red:#e8321f;--ink:#150504;--dim:#b98d87;--caret:#fff}
+body{background:var(--red);color:var(--ink);font-family:'Courier Prime',Courier,monospace}
+.top{display:flex;align-items:flex-end;gap:12px 28px;flex-wrap:wrap;padding:14px max(3vw,16px) 0}
+h1{font:900 clamp(76px,10vw,136px)/1 'Big Shoulders Display',Impact,sans-serif;margin:-6px 0 2px;letter-spacing:-.01em}
+.top p{margin:0 0 22px;font:700 clamp(17px,1.6vw,21px)/1.25 'Courier Prime',monospace;max-width:25em}
+.poly{background:var(--ink);padding:14px 0 16px;position:relative}
+.poly canvas{display:block;width:100%;height:clamp(110px,17vh,170px);background:#fff}
+.top{position:relative;padding-right:calc(max(3vw,16px) + 170px)}.gauge{position:absolute;right:max(3vw,16px);bottom:-1px;width:148px;display:block}
+.gauge #needle{transform-origin:74px 74px;transform:rotate(-38deg);transition:transform .5s cubic-bezier(.3,1.9,.5,1)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--ink)}
+.term{color:#fff;height:clamp(420px,58vh,600px);padding:6px 24px 20px max(3vw,16px);font-size:17px;line-height:1.42}
+.term .in{margin-top:12px;color:#fff}.term .in::before,.line>b{content:"Q. ";color:var(--red);font-weight:700;white-space:pre}
+.term .out{color:#f3c9c2}.term .out::before{content:"A. ";color:#8f5f58}.term .err{color:#ffd23f}.term .err::before{content:"A. ";color:#8f5f58}
+.term .in{padding-left:3ch;text-indent:-3ch}.term .out,.term .err{padding-left:3ch;text-indent:-3ch}
+.term .in i,.term .in{text-indent:0}.term .in::before{margin-left:-3ch}.term .out,.term .err{text-indent:0}.term .out::before,.term .err::before{margin-left:-3ch}
+i.k{color:#ff8d7e}i.s{color:#fff3a6}i.n{color:#9fe3ff}i.c{color:var(--dim)}
+.line{margin-top:12px;border-top:1px solid #4d1a14;padding-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{background:none;border:1.5px solid #8b3a30;color:#fff;padding:9px 12px;border-radius:0;font-size:16px;min-height:44px}
+.chips button:hover,.chips button:focus-visible{background:var(--red);border-color:var(--red);outline:0}
+.chips .stopb{background:#ffd23f;color:var(--ink);border-color:#ffd23f}
+.ex{background:#fff;color:var(--ink);display:flex;flex-direction:column;height:clamp(420px,58vh,600px);position:relative}
+.ex header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 20px 12px}
+.ex h2{font:900 34px/1 'Big Shoulders Display',Impact,sans-serif;margin:0;flex:1 1 auto}
+.fmt{display:flex}.fmt button{background:#fff;border:2px solid var(--ink);padding:8px 12px;min-height:44px;margin-left:-2px;color:var(--ink)}
+.fmt [aria-pressed=true]{background:var(--ink);color:#fff}
+#copy,#save{background:var(--red);color:var(--ink);border:0;font-weight:700;padding:10px 16px;min-height:44px}#save{background:var(--ink);color:#fff;margin-left:6px}.do{display:flex}
+.tabs{display:flex;gap:18px;overflow-x:auto;padding:0 20px;flex:none}.tabs button{background:none;border:0;border-bottom:5px solid #0000;padding:8px 0;min-height:44px;color:var(--ink);white-space:nowrap}.tabs [aria-pressed=true]{border-color:var(--red);font-weight:700}
+.fmt button:disabled{color:#b98d87;cursor:default}
+.sheet{overflow:auto;flex:1;padding:0 20px 20px;min-height:0}
+table{border-collapse:collapse;font-size:15px;white-space:nowrap}th{position:sticky;top:0;background:#fff;text-align:left;border-bottom:3px solid var(--ink);padding:6px 18px 6px 0}td{padding:5px 18px 5px 0;border-bottom:1px solid #f2b5ad}
+.sheet pre{font-size:15px;line-height:1.4;white-space:pre;overflow-wrap:normal}
+.more,.real{padding:0 max(3vw,16px) 40px}.real{background:var(--ink);color:#fff;padding-top:4px}.real h2{font:900 clamp(34px,4vw,52px)/1 'Big Shoulders Display',Impact,sans-serif;margin:32px 0 16px}.real pre{background:#2b0d09;color:#fff3a6}
+.more h2{font:900 clamp(34px,4vw,52px)/1 'Big Shoulders Display',Impact,sans-serif;margin:36px 0 16px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 36px}
+.words div{border-top:2px solid var(--ink);padding:9px 0 13px}.words b{display:block}.words span{display:block}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.gauge{width:104px}.term{padding-right:16px;height:480px}.ex{height:460px}.gauge{width:112px}.top{padding-right:140px;gap:0 18px}h1{margin-bottom:14px}}@media(max-width:560px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px}.chips button{flex:none}.top{padding-right:16px}.gauge{bottom:auto;top:20px;width:104px}.top p{margin-bottom:14px}}
+</style></head><body>
+<div class="top"><h1>Perjury</h1><p>The language that lies for you. Fake test data that keeps its story straight.</p><svg class="gauge" viewBox="0 0 148 84" role="img" aria-label="Lie detector dial"><path d="M4 84V74a70 70 0 0 1 140 0v10z" fill="#150504"/><path d="M14 74a60 60 0 0 1 120 0z" fill="#fff"/><path d="M74 14a60 60 0 0 1 60 60h-14A46 46 0 0 0 74 28z" fill="#e8321f"/><g id="needle"><path d="M72 74l2-54 2 54z" fill="#150504"/></g><circle cx="74" cy="74" r="7" fill="#150504"/><text x="24" y="70" font-size="12" font-weight="700" font-family="Courier Prime,monospace">true</text><text x="101" y="70" font-size="12" font-weight="700" font-family="Courier Prime,monospace">lie</text></svg></div>
+<div class="poly"><canvas id="chart" aria-hidden="true"></canvas></div>
+<main>
+<section class="term" aria-label="Terminal"><div class="log" id="log" aria-live="polite"></div>
+<div class="line"><b>Q. </b><div class="box"><textarea id="in" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Type Perjury here" placeholder="swear 5 students"></textarea></div></div>
+<div class="chips" id="chips"><button id="share" hidden>Copy a link to this</button><button class="stopb" id="stop">Stop</button></div></section>
+<section class="ex"><header><h2 id="exh">Exhibit A</h2><div class="fmt" id="fmt"></div><div class="do"><button id="copy">Copy</button><button id="save">Save</button></div></header><nav class="tabs" id="tabs" aria-label="Tables"></nav><div class="sheet" id="sheet" tabindex="0" aria-label="Generated data"></div></section>
+</main>
+<section class="more"><h2>What it can lie about</h2><div class="words" id="words"></div></section>
+<section class="real"><h2>Use it for real</h2><div><div><p>Fill a database while you build an app.</p><pre>node cli.js perjury shop.lie --table everything | sqlite3 shop.db</pre></div><div><p>Get the same fake people in every test run.</p><pre>alibi 42</pre></div><div><p>Make a file big enough to find the slow page.</p><pre>swear 200000 orders</pre></div></div></section>
+<script src="../shelf.js"></script><script src="../kit/kit.js"></script><script src="perjury.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const HELP = [
+ ['a student is', 'then one detail per line, then an empty line'],
+ ['counts from 1', 'never the same twice'],
+ ['a full name, a city, a job, a company, a product', 'ready-made lies'],
+ ['a uuid, a time, a website, an excuse, a review', 'and more of them'],
+ ['their name at "pes.example"', 'email made from an earlier detail'],
+ ["some student's id", 'points at a real fake student'],
+ ["each student's id in turn", 'everyone gets one'],
+ ["an earlier student's id", 'for bosses and family trees'],
+ ['"Order {id} for {name}"', 'text with other details in it'],
+ ['18 to 24, or 2026-01-01 to 2026-06-30', 'anything in between'],
+ ['about 7.50 give or take 1.10 never over 10', 'a bell curve'],
+ ['"paid" usually, "refunded" rarely', 'odds, in words or %'],
+ ['if state is "refunded" then an excuse otherwise nothing', 'lies that depend on lies'],
+ ['works out as qty * price', 'sums that add up'],
+ ['up to 9 days after ordered', 'dates in the right order'],
+ ['looks like "KA-## ??-####"', '# is a digit, ? is a letter'],
+ ['a city, never the same twice', 'no repeats'],
+ ['swear 500 orders as sql', 'or csv, or json'],
+ ['swear everything', 'every table in one file, in the right order'],
+ ['cross-examine orders', 'checks the story holds'],
+ ['alibi 42', 'same alibi, same lies'],
+ ['keep lying about orders', 'never stops. You can stop it']
+];
+$('words').innerHTML = HELP.map(h => `<div><b>${Kit.esc(h[0])}</b><span>${Kit.esc(h[1])}</span></div>`).join('');
+const S = {
+ 'College canteen': `alibi 42
+a student is
+  id     counts from 1
+  name   a full name
+  email  their name at "pes.example"
+  cgpa   about 7.50 give or take 1.10 never over 10
+
+an order is
+  id       counts from 1001
+  buyer    some student's id
+  item     one of "samosa", "filter coffee", "maggi", "regret"
+  qty      1 to 4
+  price    15 to 90
+  total    works out as qty * price
+  ordered  sometime in 2026
+  state    "paid" usually, "refunded" rarely
+  reason   if state is "refunded" then an excuse otherwise nothing
+
+swear 120 students
+swear 500 orders`,
+ 'Angry shoppers': `alibi angry
+a review is
+  id      counts from 1
+  who     a full name
+  stars   1 to 5
+  bought  sometime in 2026
+  posted  up to 14 days after bought
+  says    if stars over 2 then a review otherwise "Never again."
+
+swear 50 reviews as json`,
+ 'Night shift': `alibi midnight
+a guard is
+  badge  looks like "NG-####"
+  name   a full name
+  asleep true 60% of the time
+  story  if asleep is true then an excuse otherwise "Saw nothing."
+
+swear 30 guards as sql`,
+ 'Office tree': `alibi monday
+a worker is
+  id      counts from 1
+  name    a full name, never the same twice
+  job     a job
+  boss    an earlier worker's id
+  desk    looks like "?#", never the same twice
+  hello   "Hi, I am {name}, desk {desk}."
+
+swear 25 workers`,
+ 'Never shut up': `a rumour is
+  id    counts from 1
+  about a full name
+
+keep lying about rumours`
+};
+const eng = Kit.engine(PERJURY, 4000), chart = $('chart'), cx = chart.getContext('2d');
+let prog = '', cur = null, fmt = 'csv';
+// polygraph
+const N = 900, tr = [new Float32Array(N), new Float32Array(N), new Float32Array(N)]; let head = 0, heat = 0, tk = 0;
+const step = () => { tk++; heat *= .985; for (let k = 0; k < 3; k++) { const b = k === 0 ? Math.sin(tk / 19) * .28 : k === 1 ? ((tk % 46) < 5 ? [.2, .75, -.5, .15, 0][tk % 46] : 0) : Math.sin(tk / 41) * .12; tr[k][head] = b + (Math.random() - .5) * (.07 + heat * (k === 2 ? 2.1 : 1.5)); } head = (head + 1) % N; };
+for (let i = 0; i < N; i++) { if (i === 250 || i === 610) heat = .8; step(); }
+function draw() {
+  const r = devicePixelRatio || 1, w = chart.clientWidth, h = chart.clientHeight; if (chart.width !== (w * r | 0) || chart.height !== (h * r | 0)) { chart.width = w * r; chart.height = h * r; }
+  cx.setTransform(r, 0, 0, r, 0, 0); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h);
+  const off = tk * 2 % 18; cx.lineWidth = 1; cx.strokeStyle = '#f7b9b1'; cx.beginPath(); for (let x = w - off; x > 0; x -= 18) { cx.moveTo(x, 0); cx.lineTo(x, h); } for (let y = 9; y < h; y += 18) { cx.moveTo(0, y); cx.lineTo(w, y); } cx.stroke();
+  const end = w - Math.min(220, w * .2); cx.lineWidth = 2; cx.lineJoin = 'round';
+  for (let k = 0; k < 3; k++) { const mid = h * (k + .5) / 3, a = h / 6.4; cx.strokeStyle = k === 1 ? '#e8321f' : '#150504'; cx.beginPath(); let y = mid; for (let i = 0; i < N; i++) { const x = end - i * 2; if (x < 0) break; const v = tr[k][(head - 1 - i + N * 2) % N]; const yy = mid - Math.max(-1.5, Math.min(1.5, v)) * a; if (!i) { y = yy; cx.moveTo(x, yy); } else cx.lineTo(x, yy); } cx.stroke();
+    cx.strokeStyle = '#150504'; cx.lineWidth = 5; cx.beginPath(); cx.moveTo(end, y); cx.lineTo(w, mid + (k - 1) * 4); cx.stroke(); cx.lineWidth = 2; cx.fillStyle = '#150504'; cx.beginPath(); cx.arc(end, y, 5, 0, 7); cx.fill(); }
+}
+let seen = true; new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(chart);
+const loop = () => { if (seen && !document.hidden) { step(); draw(); } requestAnimationFrame(loop); };
+Kit.calm ? draw() : loop(); addEventListener('resize', draw);
+let nt; const lieNow = v => { heat = v; $('needle').style.transform = `rotate(${v > .5 ? 72 : 40}deg)`; clearTimeout(nt); nt = setTimeout(() => { $('needle').style.transform = 'rotate(-38deg)'; }, 2600); };
+
+let exh = 0, view = {};
+async function show(r) {
+  cur = r; const t = r.tables.find(x => x.who === r.show), all = r.show === '*'; fmt = r.as; view = { table: r.show, format: fmt };
+  $('exh').textContent = all ? 'Exhibit: everything' : `Exhibit ${'ABCDEFGHJKLMNP'[exh % 14]}: ${t.n.toLocaleString('en')} ${t.n === 1 ? t.who : t.many}`;
+  $('tabs').hidden = r.tables.length < 2; $('tabs').innerHTML = [...r.tables.map(x => [x.who, x.many]), ['*', 'everything']].map(x => `<button data-t="${Kit.esc(x[0])}" aria-pressed="${x[0] === r.show}">${Kit.esc(x[1])}</button>`).join('');
+  [...$('fmt').children].forEach(b => { b.setAttribute('aria-pressed', b.dataset.f === fmt); b.disabled = all && b.dataset.f === 'csv'; });
+  $('sheet').innerHTML = fmt === 'csv' ? `<table><tr>${t.cols.map(c => `<th>${Kit.esc(c)}</th>`).join('')}</tr>${t.rows.map(w => `<tr>${w.map(c => `<td>${Kit.esc(c)}</td>`).join('')}</tr>`).join('')}</table>${t.n > 40 ? `<p>and ${(t.n - 40).toLocaleString('en')} more. Copy and Save get all of them.</p>` : ''}` : `<pre>${Kit.esc(r.text.slice(0, 5000))}${r.text.length > 5000 ? '\n…' : ''}</pre>`; $('sheet').scrollTop = 0; }
+const again = async v => { const r = await eng.run({ src: prog, old: prog, ...v }); if (r.text !== undefined && r.show) show(r); };
+const T = Kit.term({ log: $('log'), input: $('in'), stop: eng.stop,
+  hi: Kit.colour("alibi|swear|confess|cross-examine|keep lying about|if|then|otherwise|is|has|as|usually|often|sometimes|rarely|hardly ever|one of|some|their|about|give or take|counts from|works out as|looks like|up to|days after|nothing|never over|never under|sometime in|never the same twice|in turn|everything|an earlier|help"),
+  more: t => { const b = t.split(/\n\s*\n/).pop(); return /^\s*an? \w+ (is|has):?\s*(\n|$)/i.test(b) && !/\n\s*$/.test(t) && !/^\s*(swear|alibi|confess|cross|keep)/im.test(b); },
+  async run(t) {
+    const c = t.trim().toLowerCase();
+    if (c === 'help') return void T.print(HELP.map(h => h[0] + '\n    ' + h[1]).join('\n'));
+    if (c === 'clear') return T.clear();
+    if (c === 'start over') { prog = ''; return void T.print('Never met you before in my life.'); }
+    const src = prog ? prog + '\n\n' + t : t, slow = setTimeout(() => lieNow(1), 250), r = await eng.run({ src, old: prog }); clearTimeout(slow);
+    if (r.stopped) { prog = src.replace(/^\s*keep lying.*$/gim, ''); lieNow(1); return void T.print('Objection. Sustained. I would have gone on forever, so the court stopped me.', 'err'); }
+    if (r.err) return void T.print(r.err, 'err');
+    prog = src; if (r.say) T.print(r.say); Kit.keep('perjury', prog); if (r.show) { exh++; show(r); lieNow(.95); }
+  } });
+$('fmt').innerHTML = ['csv', 'json', 'sql'].map(f => `<button data-f="${f}" aria-pressed="false">${f.toUpperCase()}</button>`).join('');
+$('fmt').onclick = e => { const f = e.target.dataset.f; if (f && cur) again({ ...view, format: f }); };
+$('tabs').onclick = e => { const t = e.target.dataset.t; if (t) again({ table: t, format: t === '*' && fmt === 'csv' ? 'sql' : fmt }); };
+$('copy').onclick = e => cur && Kit.copy(cur.text, e.target);
+$('save').onclick = e => cur && Kit.save(`${cur.show === '*' ? 'everything' : cur.tables.find(t => t.who === cur.show).many}.${cur.as}`, cur.text, e.target);
+$('stop').onclick = eng.stop;
+$('chips').insertAdjacentHTML('afterbegin', Object.keys(S).map(k => `<button>${k}</button>`).join(''));
+$('chips').onclick = e => { const s = S[e.target.textContent]; if (s) { prog = ''; T.clear(); T.type(s); } };
+$('share').hidden = Kit.inside; $('share').onclick = e => Kit.copy(Kit.link({ p: prog }), e.target);
+const sent = Kit.fromLink(), mine = Kit.keep('perjury'), start = S['College canteen'];
+if (mine && mine !== start) { S['Where I left off'] = mine; $('chips').insertAdjacentHTML('afterbegin', '<button>Where I left off</button>'); }
+window.T = T; T.go(sent && typeof sent.p === 'string' ? sent.p : start);
+}
+</script></body></html>

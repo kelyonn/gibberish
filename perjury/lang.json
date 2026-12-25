@@ -1,0 +1,11 @@
+{
+  "order": 1,
+  "name": "Perjury",
+  "does": "fake test data",
+  "line": "Describe a thing and it invents hundreds, with tables that agree with each other.",
+  "color": "#e8321f",
+  "ink": "#150504",
+  "shout": "I have never seen that data before in my life.",
+  "in": "an order is\n  id     counts from 1\n  buyer  some student's id\n  state  \"paid\" usually, \"refunded\" rarely\n\nswear 500 orders as sql",
+  "out": "500 orders sworn in. Not one of them exists."
+}

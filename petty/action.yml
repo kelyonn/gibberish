@@ -1,0 +1,14 @@
+name: Petty
+description: Checks CSV and JSON files against plain sentence rules, and complains on the line that broke them.
+branding: { icon: clipboard, color: red }
+inputs:
+  rules: { description: Your .petty file, required: true }
+  data: { description: "The files to check, one per line", required: true }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env: { RULES: "${{ inputs.rules }}", DATA: "${{ inputs.data }}", HERE: "${{ github.action_path }}" }
+      run: |
+        files=(); while IFS= read -r f; do [ -n "$f" ] && files+=("$f"); done <<< "$DATA"
+        node "$HERE/cli.js" "$RULES" "${files[@]}"

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petty</title>
+<meta name="claude:search" content="Petty is a small programming language that checks CSV or JSON data and complains about every mistake. Rules read like plain sentences, and each problem becomes a sticky note on a pink fridge.">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root{color-scheme:light;--pink:#f58fa8;--deep:#c94f70;--ink:#2a1220;--dim:#5fa79a;--caret:#c8ffef;--lcd:#0b3a38}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:linear-gradient(90deg,#d96f8b 0,#f79db4 3%,#fbb3c5 45%,#f58fa8 97%,#d96f8b 100%)}
+.door{padding:26px max(4vw,16px) 30px clamp(16px,8vw,112px);position:relative}
+.door::before{content:"";position:absolute;left:clamp(-20px,2.6vw,38px);width:20px;border-radius:12px;background:linear-gradient(90deg,#8f959e,#fff 38%,#c9ced6 60%,#7d838c);box-shadow:5px 8px 0 #c94f7066}
+.up::before{height:170px;bottom:28px}.low::before{height:300px;top:34px}
+.seam{height:16px;background:linear-gradient(#b84766,#5e1c31 45%,#5e1c31 60%,#ffc6d5)}
+.up{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px 40px;align-items:center}
+h1{font:400 clamp(92px,10vw,140px)/.95 Yellowtail,cursive;margin:0;transform:rotate(-6deg) translateX(-4px);background:linear-gradient(178deg,#fff 22%,#9aa3ae 46%,#5d6570 52%,#eef1f5 60%,#a5adb8 82%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 4px 0 #a33c5a);padding:0 26px 14px 8px;width:max-content;max-width:100%}
+.up p{font-size:21px;line-height:1.3;margin:8px 0 0;font-weight:700;max-width:16em}
+.term{background:var(--lcd);color:#c8ffef;font:17px/1.42 'Share Tech Mono',monospace;border-radius:20px;border:12px solid #dfe3e8;box-shadow:inset 0 0 0 3px #06201f,0 0 0 2px #7d838c,6px 9px 0 #c94f7080;padding:14px 20px 16px;height:clamp(330px,44vh,420px)}
+.term .in{margin-top:9px;color:#fff}.term .in::before,.line>b{content:"> ";color:#ff9db6;white-space:pre;font-weight:400}
+.term .in{padding-left:2ch}.term .in::before{margin-left:-2ch}.term .out{color:#8fd8c8;padding-left:2ch}.term .err{color:#ffe35c;padding-left:2ch}
+i.k{color:#8ff0d8}i.s{color:#ffe35c}i.n{color:#ffb3c6}i.c{color:var(--dim)}
+.line{border-top:2px solid #1d5f5b;margin-top:9px;padding-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+.chips button,.pin button{background:#fff;border:0;border-radius:8px;padding:9px 15px;min-height:44px;font-weight:700;color:var(--ink);box-shadow:0 3px 0 var(--deep)}
+.chips button:hover,.chips button:focus-visible,.pin button:hover{background:#ffe35c;outline:0}.chips .stopb{background:#ffe35c}
+.low{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:34px 44px;align-items:start;min-height:560px}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,196px),1fr));gap:24px 20px}
+.note{font:23px/1.1 'Gochi Hand',cursive;padding:30px 15px 16px;min-height:182px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;position:relative;box-shadow:3px 7px 0 #a33c5a66;background:#ffe35c;text-align:left;border:0;color:var(--ink);width:100%}
+.note:nth-child(4n+2){background:#8be3ff}.note:nth-child(4n+3){background:#c9f27b}.note:nth-child(4n){background:#ffb35c}
+.note:nth-child(3n+1){transform:rotate(-2.6deg)}.note:nth-child(3n+2){transform:rotate(1.8deg)}.note:nth-child(5n){transform:rotate(3.2deg)}
+.note::before{content:"";position:absolute;left:50%;top:7px;width:17px;height:17px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 14%,#d1183f 20%);box-shadow:1px 3px 0 #0003}
+.note:nth-child(3n)::before{background:radial-gradient(circle at 35% 30%,#fff 0 14%,#1c55c9 20%)}
+.note small{font:700 14px/1.25 Figtree,sans-serif;overflow-wrap:anywhere}.note:hover,.note:focus-visible{z-index:2;transform:rotate(0) scale(1.05);outline:0}
+@keyframes stick{from{translate:0 -26px;opacity:0}}.note{animation:stick .28s both}
+.pin{background:#fff;padding:20px;box-shadow:5px 9px 0 #a33c5a66;transform:rotate(.7deg);position:relative}
+.pin::before,.pin::after{content:"";position:absolute;top:-11px;width:54px;height:22px;border-radius:5px;background:#1c55c9;left:18%}.pin::after{left:auto;right:18%;background:#1fae62}
+.pin header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}.pin h2{font:32px/1 'Gochi Hand',cursive;margin:0}.pin .b{display:flex;flex-wrap:wrap;gap:8px}.pin button{font-size:15px;padding:9px 12px;background:#ffd9e4}
+.pin .tb{overflow:auto;max-height:430px}
+table{border-collapse:collapse;font-size:14.5px;white-space:nowrap}th{text-align:left;padding:6px 14px 6px 4px;border-bottom:2px solid var(--ink);position:sticky;top:0;background:#fff}td{padding:7px 14px 7px 4px;border-bottom:1px solid #e9d6dc}
+td.bad{position:relative;font-weight:700;color:#d1183f}td.bad span{display:inline-block;min-width:22px;min-height:18px;border:2.5px solid #d1183f;border-radius:52% 48% 55% 45%/60% 52% 48% 40%;padding:0 8px;margin:-3px -9px;transform:rotate(-2deg)}
+tr.hot td{background:#ffe35c}
+#data{width:100%;height:330px;font:16px/1.45 'Share Tech Mono',monospace;border:2px solid var(--ink);padding:10px;white-space:pre;resize:vertical;color:var(--ink);background:#fff}
+.real{padding:34px max(4vw,16px) 46px clamp(16px,8vw,112px);background:#ffe35c;color:var(--ink)}.real h2{font:400 58px/1 Yellowtail,cursive;margin:0 0 14px}.real p{font-weight:700}.real pre{background:var(--lcd);color:#c8ffef;font-family:'Share Tech Mono',monospace;border-radius:10px}
+.more{padding:34px max(4vw,16px) 46px clamp(16px,8vw,112px);background:#5e1c31;color:#fff}.more h2{font:400 58px/1 Yellowtail,cursive;margin:0 0 14px}.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px 32px}.words b{display:block;color:#ffe35c}
+@media(max-width:900px){.up,.low{grid-template-columns:minmax(0,1fr)}.door::before{display:none}.door,.more,.real{padding-left:16px;padding-right:16px}h1{font-size:104px}.notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.note{font-size:20px;padding:28px 11px 12px}.pin{padding:16px 12px}}
+</style></head><body>
+<section class="door up"><div><h1>Petty</h1><p>Checks your data and leaves notes about it on the fridge.</p></div>
+<div class="term" aria-label="Terminal"><div class="log" id="log" aria-live="polite"></div><div class="line"><b>&gt; </b><div class="box"><textarea id="in" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Type Petty here" placeholder="age is between 0 and 120"></textarea></div></div></div>
+<div class="chips" id="chips"><button id="share" hidden>Copy a link to this</button><button class="stopb" id="stop">Stop</button></div></section>
+<div class="seam"></div>
+<section class="door low"><div class="notes" id="notes"></div>
+<div class="pin"><header><h2 id="cap">The data</h2><div class="b"><button id="open">Open a file</button><button id="edit">Paste data</button><button id="copy">Copy notes</button><button id="save">Save notes</button></div></header><div class="tb" id="tb" tabindex="0" aria-label="Checked data"></div><textarea id="data" hidden spellcheck="false" aria-label="Paste CSV or JSON here"></textarea></div></section>
+<section class="more"><h2>House rules</h2><div class="words" id="words"></div></section>
+<section class="real"><h2>Be petty at work</h2><div><div><p>Check a file before you send it. It exits with 1 when something is wrong.</p><pre>node cli.js petty house.petty signups.csv</pre></div><div><p>Let it guard a repo. Mistakes show up on the line that made them.</p><pre>- uses: kelyonn/gibberish/petty@main
+  with:
+    rules: house.petty
+    data: signups.csv</pre></div></div></section>
+<script src="../shelf.js"></script><script src="../kit/kit.js"></script><script src="petty.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const HELP = [['everyone needs a name', 'no blanks'], ['email looks like an email', 'or a link, date, phone, number, yes or no'], ['age is between 0 and 120', 'dates work too'], ['no two share an id', 'finds twins'], ['plan is one of "free", "pro"', 'anything else gets a note'], ['total equals qty * price', 'does the maths'], ['ends is after starts', 'dates in order'], ['if plan is "pro" then ends is not blank', 'rules with conditions'], ['title is under 40 letters', 'for people who go on'], ['code matches "^KA-[0-9]+$"', 'for regex people'], ['code starts with "KA"', 'or ends with'], ['born is in the past', 'or in the future'], ['there are at least 5 rows', 'or at most'], ['let row 3 go', 'forgives one row. Once'], ['be nice', 'same checks, no attitude. Safe for work'], ['forget rule 2', 'takes a rule off the list'], ['rules', 'prints your rules, to use again'], ['sulk', 'never ends. You can stop it']];
+$('words').innerHTML = HELP.map(h => `<div><b>${Kit.esc(h[0])}</b>${Kit.esc(h[1])}</div>`).join('');
+const S = {
+ 'Sign-ups': [`everyone needs a name\nemail looks like an email\nno two share an id\nage is between 0 and 120\nplan is one of "free", "pro" or "team"\nstarts is a date\nends is after starts`, `id,name,email,age,plan,starts,ends\n1,Meera Iyer,meera@example.com,21,pro,2026-01-03,2027-01-03\n2,Omar Haddad,omar.example.com,34,free,2026-01-09,2026-01-02\n3,Tara Bose,tara@example.org,212,pro,2026-02-30,2026-03-30\n3,Kabir Shetty,kabir@example.net,29,team,2026-02-11,2027-02-11\n5,,yuki@example,31,platinum,2026-03-01,2027-03-01\n6,Ingrid Berg,ingrid@example.com,27,free,2026-03-08,2027-03-08`],
+ 'Shared flat bills': [`total equals qty * price\nwho is one of "Tara", "Omar", "Kabir"\nitem needs an item\nqty is over 0`, `item,qty,price,total,who\nmilk,2,30,60,Tara\nrice,1,340,340,Omar\nonions,3,25,80,Kabir\nmystery cheese,-1,410,-410,Omar\n,1,99,99,The cat\nsoap,4,45,180,Tara`],
+ 'JSON works too': [`title is under 40 letters\nlink looks like a link\ndone is yes or no`, `[{"title":"Fix login","link":"https://example.com/1","done":true},\n {"title":"Fix the thing that broke when we fixed the login","link":"https://example.com/2","done":false},\n {"title":"Tests","link":"soon","done":"almost"}]`],
+ 'Sulk': ['sulk', null]
+};
+const eng = Kit.engine(PETTY); let prog = [], data = '', last = null;
+const paint = r => { last = r; const bad = new Map(); r.notes.forEach(n => bad.set(n.row + ':' + n.c, 1));
+  const show = r.notes.slice(0, 12); $('notes').innerHTML = show.map((n, i) => `<button class="note" data-r="${n.row}" style="animation-delay:${i * 50}ms"><span>${Kit.esc(n.jab || 'Please take a look at this one.')}</span><small>${n.row ? `Row ${n.row}: ` : ''}${Kit.esc(n.p)}</small></button>`).join('') + (r.notes.length > 12 ? `<div class="note"><span>And ${r.notes.length - 12} more. I counted.</span></div>` : '') + (!r.notes.length ? `<div class="note"><span>${r.rules.length ? 'Fine. It is all fine. I will find something tomorrow.' : 'No rules yet. So this is how we live now.'}</span></div>` : '');
+  $('cap').textContent = `The data, ${r.rows.length} rows`; $('tb').innerHTML = `<table><tr><th>row</th>${r.cols.map(c => `<th>${Kit.esc(c)}</th>`).join('')}</tr>${r.rows.slice(0, 200).map((w, i) => `<tr data-r="${i + 1}"><td>${i + 1}</td>${w.map((c, j) => bad.has(i + 1 + ':' + j) ? `<td class="bad"><span>${Kit.esc(c) || '&nbsp;'}</span></td>` : `<td>${Kit.esc(c)}</td>`).join('')}</tr>`).join('')}</table>`; };
+const go = l => eng.run({ src: l.join('\n'), data, today: new Date().toLocaleDateString('sv') });
+const T = Kit.term({ log: $('log'), input: $('in'), stop: eng.stop,
+  hi: Kit.colour('everyone|everybody|every|needs|looks like|should look like|is|between|and|no two|share|matches|starts with|ends with|in the past|in the future|lowercase|uppercase|there are|rows|one of|or|equals|should equal|after|before|if|then|not|blank|over|under|at least|at most|letters|let|go|be nice|be petty|sulk|forget rule|rules|help|a|an'),
+  async run(t) {
+    const c = t.trim().toLowerCase(); let m;
+    if (c === 'help') return void T.print(HELP.map(h => h[0] + '\n  ' + h[1]).join('\n')); if (c === 'clear') return T.clear();
+    if (c === 'rules') return void T.print(prog.map((r, i) => `${i + 1}. ${r}`).join('\n') || 'There are none. It shows.');
+    if (m = c.match(/^forget rule (\d+)$/)) { if (!prog[m[1] - 1]) return void T.print('There is no such rule. There should be.', 'err'); const x = prog.splice(m[1] - 1, 1); paint(await go(prog)); return void T.print(`"${x}" is off the list. I will remember it, though.`); }
+    const add = t.split('\n').map(x => x.trim()).filter(Boolean), was = last ? last.notes.length : 0, r = await go([...prog, ...add]);
+    if (r.stopped) return void T.print('Fine. I have stopped. You had to ask, though.', 'err'); if (r.err) return void T.print(r.err, 'err');
+    prog.push(...add); paint(r); keep(); const n = r.notes.length;
+    T.print(add.length > 1 ? r.rules.slice(-add.length).map(x => `${x.n ? x.n + ' wrong' : 'fine   '}  ${x.l}`).join('\n') + `\n${n} ${n === 1 ? 'note' : 'notes'} on the fridge. No reason.` : /^be nice/i.test(c) ? 'Oh. Of course. Happy to help.' : /^be petty/i.test(c) ? 'Finally.' : n > was ? `${n - was} more on the fridge. ${n} in total. Not that I am counting.` : n < was ? `Down to ${n}. Growth.` : 'Nobody broke that one. Suspicious.');
+  } });
+$('notes').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; document.querySelectorAll('tr.hot').forEach(x => x.classList.remove('hot')); const tr = $('tb').querySelector(`tr[data-r="${b.dataset.r}"]`); if (tr) { tr.classList.add('hot'); $('tb').scrollTop = tr.offsetTop - 60; } };
+const editing = on => { $('data').hidden = !on; $('tb').hidden = on; $('edit').textContent = on ? 'Check it' : 'Paste data'; };
+$('edit').onclick = async () => { if ($('data').hidden) { $('data').value = data; editing(true); $('data').focus(); return; } take($('data').value); };
+const notes = n => `${n.row ? `Row ${n.row}: ` : ''}${n.p}${n.jab ? '. ' + n.jab : ''}`, q = v => `"${String(v).replace(/"/g, '""')}"`;
+const take = async t => { data = t; let r = await go(prog); if (r.err) { T.print(r.err, 'err'); prog = []; r = await go(prog); if (r.err) return; T.print('Different columns, so I dropped the old rules. Give me new ones.'); } editing(false); paint(r); keep(); };
+const keep = () => Kit.keep('petty', data.length < 2e5 ? { p: prog.join('\n'), d: data } : null);
+$('open').onclick = () => Kit.open('.csv,.tsv,.json,.txt', take); Kit.drop(document.querySelector('.pin'), take);
+$('save').onclick = e => last && Kit.save('notes.csv', ['row,column,problem', ...last.notes.map(n => [n.row, last.cols[n.c] || '', q(n.p)].join(','))].join('\n'), e.target);
+$('share').hidden = Kit.inside; $('share').onclick = e => Kit.copy(Kit.link({ p: prog.join('\n'), d: data }), e.target);
+$('copy').onclick = e => last && Kit.copy(last.notes.map(n => notes(n)).join('\n'), e.target); $('stop').onclick = eng.stop;
+$('chips').insertAdjacentHTML('afterbegin', Object.keys(S).map(k => `<button>${k}</button>`).join(''));
+const pick = (k, now) => { const [s, d] = S[k]; if (d !== null) { data = d; prog = []; last = null; editing(false); T.clear(); } if (!s) return void go([]).then(r => paint(r)); now ? T.go(s) : T.type(s); };
+$('chips').onclick = e => { if (S[e.target.textContent]) pick(e.target.textContent); }; const sent = Kit.fromLink(), mine = Kit.keep('petty');
+if (mine && mine.p && (mine.p !== S['Sign-ups'][0] || mine.d !== S['Sign-ups'][1])) { S['Where I left off'] = [mine.p, mine.d]; $('chips').insertAdjacentHTML('afterbegin', '<button>Where I left off</button>'); }
+if (sent && typeof sent.d === 'string') S[' '] = [String(sent.p), sent.d]; pick(S[' '] ? ' ' : 'Sign-ups', true); window.T = T;
+}
+</script></body></html>

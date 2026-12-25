@@ -1,0 +1,12 @@
+const test = require('node:test'), assert = require('node:assert'), run = require('./oddsock.js')(), is = (src, pile, out) => assert.equal(run({ src, pile }).out, out);
+test('wash', () => is('wash', '  a \u00a0 b\u200b \n\n“hi”\n', 'a b\n"hi"'));
+test('fold ignores case and spaces, keeps the first', () => is('fold duplicates', 'Tara  Bose\ntara bose\nOmar', 'Tara  Bose\nOmar'));
+test('dates, every way', () => { for (const [a, b] of [['3/4/2026', '2026-04-03'], ['12th March 2026', '2026-03-12'], ['Dec 25, 2026', '2026-12-25'], ['2026/7/9', '2026-07-09'], ['1.1.27', '2027-01-01'], ['12/25/2026', '2026-12-25'], ['31/2/2026', '31/2/2026'], ['version 1.2', 'version 1.2']]) is('iron dates', a, b); is('iron american dates', '3/4/2026', '2026-03-04'); is('iron dates the long way', '2026-04-03', '3 Apr 2026'); });
+test('emails for SQL', () => is('pick emails\nshrink\nfold\nhang as quotes', 'A@x.com, b@x.com\na@x.com', "('a@x.com', 'b@x.com')"));
+test('columns mind their quotes', () => is('take columns 3, 1', 'a,"x, y",z', 'z, a'));
+test('patterns', () => { is('swap pattern "(\\d+)" for "<$1>"', 'a1', 'a<1>'); is('toss lines matching "^#"', '#a\nb', 'b'); });
+test('capitals in your words are left alone', () => { is('swap "Ab" for "Cd"', 'Ab ab', 'Cd ab'); is('hem with "<LI>" and "</LI>"', 'x', '<LI>x</LI>'); });
+test('spin stops by itself', () => is('spin until dry: swap "aa" for "a"', 'aaaaaaaa', 'a'));
+test('a growing pile is stopped', () => assert.throws(() => run({ src: 'spin until dry: swap "a" for "aa"', pile: 'a' }), e => /drum is full/.test(e.say)));
+test('sort, weigh, trim', () => { is('sort by number backwards', 'a 2\nb 10', 'b 10\na 2'); is('weigh', 'x\ny\nX', '2\tx\n1\ty'); is('trim to 4 letters', 'abcdef\nabc', 'abc…\nabc'); });
+test('unknown words get an answer', () => assert.throws(() => run({ src: 'frob', pile: '' }), e => /not on my dial/.test(e.say)));

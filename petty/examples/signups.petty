@@ -1,0 +1,7 @@
+everyone needs a name
+email looks like an email
+no two share an id
+age is between 0 and 120
+plan is one of "free", "pro" or "team"
+starts is a date
+ends is after starts
