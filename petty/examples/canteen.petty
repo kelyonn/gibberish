@@ -1,0 +1,5 @@
+there are at least 500 rows
+no two share an id
+total equals qty * price
+state is one of "paid" or "refunded"
+if state is "refunded" then reason is not blank

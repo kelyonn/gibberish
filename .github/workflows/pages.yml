@@ -28,6 +28,12 @@ jobs:
           node-version: 22
       - run: node make.js      # so a new folder is enough
       - run: node --test
+      - run: node cli.js perjury perjury/examples/canteen.lie --table orders > orders.csv
+      - uses: ./petty          # Petty reads what Perjury swore to
+        with:
+          rules: petty/examples/canteen.petty
+          data: orders.csv
+      - run: rm orders.csv
       - if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - if: github.event_name != 'pull_request'
